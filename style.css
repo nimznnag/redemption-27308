@@ -218,21 +218,17 @@ td { color: var(--soft); }
 .words dt { font-weight: 700; color: var(--link); }
 .band > .words + .steps { margin-top: 44px; }
 
-/* Versions are joined like the beads in the logo; the last one is the blue dot */
-.chain { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
-.chain li { position: relative; padding: 76px 24px 0 0; }
-.chain li::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--text); }
-.chain li::after {
-  content: ""; position: absolute; left: 22px; top: 0; width: 100%; height: 44px; background: var(--text);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44' preserveAspectRatio='none'%3E%3Cpath d='M0 0C15 0 19 9 30 9S45 0 60 0V44C45 44 41 35 30 35S15 44 0 44Z'/%3E%3C/svg%3E") 0 0 / 60px 44px round;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44' preserveAspectRatio='none'%3E%3Cpath d='M0 0C15 0 19 9 30 9S45 0 60 0V44C45 44 41 35 30 35S15 44 0 44Z'/%3E%3C/svg%3E") 0 0 / 60px 44px round;
-}
-.chain li:nth-last-child(2)::after { width: calc(100% - 54px); border-radius: 0 22px 22px 0; }
-.chain li:last-child::after { content: none; }
-.chain li:last-child::before { background: var(--blue); }
+/* Timeline: a dot and a date for each version, joined by a line. The latest is blue. */
+.chain { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 24px; }
+.chain li { position: relative; }
+.chain time { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; font-weight: 600; white-space: nowrap; }
+.chain li > :first-child::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--text); }
+.chain li > :first-child::after { content: ""; flex: 1; height: 3px; margin-right: -12px; border-radius: 2px; background: var(--text); opacity: .3; }
+.chain li:last-child > :first-child { color: var(--link); }
+.chain li:last-child > :first-child::before { background: var(--blue); box-shadow: 0 0 0 5px #6b9eff40; }
+.chain li:last-child > :first-child::after { content: none; }
 .chain img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: #333; margin-bottom: 16px; }
 .chain.light img { background: var(--panel); object-fit: contain; }
-.chain time, .when { color: var(--link); font-weight: 600; }
 .chain p { margin-top: 8px; }
 
 .views { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -325,6 +321,7 @@ td { color: var(--soft); }
   .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .facts dd { font-size: 30px; }
 }
+@media (max-width: 1180px) { .chain.light time { gap: 8px; font-size: 15px; } }
 @media (max-width: 900px) {
   :root { --bar: 64px; }
   .menu { display: flex !important; margin-left: auto; }
@@ -338,12 +335,11 @@ td { color: var(--soft); }
   .two.flip > :first-child { order: 2; }
   .views { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chain { grid-template-columns: minmax(0, 1fr); }
-  .chain li { padding: 0 0 44px 64px; }
+  .chain.light time { gap: 12px; font-size: inherit; }
+  .chain li { padding: 0 0 44px 38px; }
   .chain li:last-child { padding-bottom: 0; }
-  .chain li::after { left: 0; top: 22px; width: 44px; height: 100%;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0C0 15 9 19 9 30S0 45 0 60H44C44 45 35 41 35 30S44 15 44 0Z'/%3E%3C/svg%3E") 0 0 / 44px 60px round;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0C0 15 9 19 9 30S0 45 0 60H44C44 45 35 41 35 30S44 15 44 0Z'/%3E%3C/svg%3E") 0 0 / 44px 60px round; }
-  .chain li:nth-last-child(2)::after { width: 44px; height: calc(100% - 54px); border-radius: 0 0 22px 22px; }
+  .chain li > :first-child::before { position: absolute; left: 0; }
+  .chain li > :first-child::after { position: absolute; left: 7.5px; top: 30px; bottom: 6px; width: 3px; height: auto; margin: 0; }
   .shots, .awards { grid-template-columns: minmax(0, 1fr); }
   .end { grid-template-columns: minmax(0, 1fr); }
 }
