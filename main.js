@@ -1,6 +1,7 @@
 // Each <section class="view"> in index.html is one page. The part after # in the
 // address picks which one shows. With JavaScript off, they all show in order.
 {
+  const version = new URL(document.currentScript.src || location).search;   // the ?v= after main.js in index.html
   const views = [...document.querySelectorAll('.view')];
   const nav = document.getElementById('nav');
   const menu = document.getElementById('menu');
@@ -26,8 +27,23 @@
     closeSub();
     closeMenu();
     if (first !== true) view.querySelector('h1').focus({ preventScroll: true });
-    scrollTo(0, 0);
+    scrollTo(0, history.state?.y || 0);   // 0 for a new visit, the old place after Back or Forward
   };
+
+  // Remember how far down each visited page was
+  history.scrollRestoration = 'manual';
+  let later = 0;
+  const remember = () => {
+    clearTimeout(later);
+    try { history.replaceState({ y: Math.round(scrollY) }, ''); } catch {}
+  };
+  addEventListener('scroll', () => { clearTimeout(later); later = setTimeout(remember, 200); }, { passive: true });
+  addEventListener('popstate', () => clearTimeout(later));
+  document.addEventListener('click', e => {
+    if (!e.target.closest('a')) return;
+    remember();
+    closeSub(); closeMenu();              // also when the link is the page you are already on
+  });
 
   robots.addEventListener('click', () => {
     sub.hidden = !sub.hidden;
@@ -40,6 +56,9 @@
     if (!sub.hidden) { closeSub(); robots.focus(); }
     else if (nav.classList.contains('open')) { closeMenu(); menu.focus(); }
   });
+  const leaves = (box, close) => box.addEventListener('focusout', e => { if (e.relatedTarget && !box.contains(e.relatedTarget)) close(); });
+  leaves(robots.parentElement, closeSub);
+  leaves(document.querySelector('.top'), closeMenu);
   document.querySelector('.skip').addEventListener('click', e => {
     e.preventDefault();
     views.find(v => !v.hidden).querySelector('h1').focus();
@@ -70,7 +89,7 @@
     starting = true;
     wait.textContent = 'Loading the 3D model...';
     try {
-      if (!window.showRobot3D) await Promise.all([load('robot-3d/viewer.js'), load('robot-3d/model.js')]);
+      await Promise.all([window.showRobot3D || load('robot-3d/viewer.js' + version), window.ROBOT_3D || load('robot-3d/model.js' + version)]);
       robot3D = await window.showRobot3D(model.querySelector('canvas'), window.ROBOT_3D);
       wait.textContent = 'Drag to turn the robot';
       model.addEventListener('pointerdown', () => { wait.textContent = ''; }, { once: true });

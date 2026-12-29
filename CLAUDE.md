@@ -10,5 +10,7 @@ This is the live website of FTC team 27308 Redemption. GitHub Pages publishes th
 - Plain HTML, CSS and JavaScript with no build step, except `robot-3d/viewer.js`: its command is at the top of
   `robot-3d/viewer-source.js`. Each page is a `<section class="view">` in
   `index.html`, chosen by the part of the address after `#`.
+- After changing a CSS or JavaScript file, raise the `?v=` number after its name in `index.html`. Browsers keep old
+  files for about 10 minutes, and a new page with an old style file looks broken. The 3D files use the number of `main.js`.
 - Check every page in light and dark mode, at phone and computer width, before pushing.
 - Only state facts the team has given. Do not invent results, dates or sponsor benefits.

@@ -15,3 +15,5 @@ There is nothing to install or build. Open `index.html` in a browser to see the 
 | `img/` | Photos, renders and logos |
 
 To change something, edit the file on GitHub and press **Commit changes**. The live site updates by itself after a minute or two.
+
+If you changed a `.css` or `.js` file, also raise the `?v=` number after its name in `index.html`, so that visitors get the new file at once.

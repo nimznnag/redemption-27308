@@ -116,6 +116,8 @@ figcaption { margin-top: 10px; font-size: 15px; }
   position: relative; padding: 10px 0 0 var(--edge); margin-left: -.05em;
   color: var(--sky-ink); font-size: calc(var(--w) * .186); line-height: 1; letter-spacing: -.045em; white-space: nowrap;
 }
+.hero { -webkit-user-select: none; user-select: none; }     /* dragging here moves the beads, not a text selection */
+.hero .say p { -webkit-user-select: text; user-select: text; }
 /* The logo stands on the horizon; .sun hides whatever is still below it */
 .sun { position: absolute; left: 0; right: 0; top: 0; height: var(--h); overflow: hidden; }
 .sun i, .rise i { position: absolute; aspect-ratio: 1; }
@@ -326,7 +328,7 @@ td { color: var(--soft); }
   :root { --bar: 64px; }
   .menu { display: flex !important; margin-left: auto; }
   .top nav { display: none; position: absolute; top: var(--bar); left: 0; right: 0; padding: 8px 5vw 24px; background: var(--sky-high); box-shadow: 0 24px 32px #120c1366; }
-  .top nav.open { display: block; }
+  .top nav.open { display: block; max-height: calc(100vh - var(--bar)); max-height: calc(100dvh - var(--bar)); overflow-y: auto; overscroll-behavior: contain; }
   .top nav > ul { flex-direction: column; }
   .top nav li { font-size: 19px; }
   .top nav a, .top nav button { min-height: 48px; }
