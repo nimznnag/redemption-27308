@@ -10,6 +10,7 @@ There is nothing to install or build. Open `index.html` in a browser to see the 
 | `style.css` | Colours and layout. Light and dark mode are at the top |
 | `main.js` | Menu, page switching and the light/dark button |
 | `flow.js` | The mouse effect on the title, logo and background |
+| `robot-3d/` | The 3D robot. `model.js` is the robot, `viewer.js` shows it (made from `viewer-source.js`) |
 | `font.css` | The Ubuntu Sans font (see `font-license.txt`) |
 | `img/` | Photos, renders and logos |
 

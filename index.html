@@ -221,7 +221,19 @@
   </div>
   <div class="after">
     <div class="stage">
-      <img src="img/robot-biobuzz.webp" width="953" height="601" alt="Render of the BIOBUZZ robot from the front left">
+      <div class="look">
+        <div class="pick" role="group" aria-label="How to see the robot">
+          <button id="as-picture" aria-pressed="true">Picture</button><button id="as-model" aria-pressed="false">3D model</button>
+        </div>
+        <img id="robot-picture" src="img/robot-biobuzz.webp" width="953" height="601" alt="Render of the BIOBUZZ robot from the front left">
+        <div id="robot-model" hidden>
+          <canvas tabindex="0" role="img" aria-label="3D model of the BIOBUZZ robot. Use the arrow keys to turn it, and plus or minus to zoom."></canvas>
+          <p class="wait" role="status"></p>
+          <div class="pick small" role="group" aria-label="Turn the robot">
+            <button data-view="front">Front</button><button data-view="side">Side</button><button data-view="back">Back</button><button data-view="top">Top</button><button data-zoom="0.8" aria-label="Zoom in">+</button><button data-zoom="1.25" aria-label="Zoom out">−</button>
+          </div>
+        </div>
+      </div>
       <dl class="facts">
         <div><dt>measured top speed</dt><dd>1.61 m/s</dd></div>
         <div><dt>robot mass</dt><dd>10.5 kg</dd></div>

@@ -191,7 +191,17 @@ td { color: var(--soft); }
 
 /* ---------- Robots ---------- */
 .stage { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 40px; align-items: center; padding: 44px var(--edge) 0; }
-.stage > img { width: min(100%, 860px); margin-inline: auto; }
+.look { display: grid; justify-items: center; gap: 20px; }
+.look > img { width: min(100%, 860px); }
+.pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 5px; border-radius: 28px; background: var(--card); }
+.pick button { min-height: 44px; min-width: 44px; padding: 0 22px; border: 0; border-radius: 22px; background: none; color: var(--text); font: 600 17px/1 "Ubuntu Sans", sans-serif; cursor: pointer; }
+.pick button:hover { background: #80707833; }
+.pick [aria-pressed=true], .pick [aria-pressed=true]:hover { background: var(--text); color: var(--page); }
+.pick.small button { padding: 0 14px; font-size: 16px; }
+#robot-model { position: relative; width: min(100%, 860px); display: grid; justify-items: center; gap: 12px; }
+#robot-model canvas { width: 100%; aspect-ratio: 953 / 601; cursor: grab; border-radius: 20px; }
+#robot-model canvas:active { cursor: grabbing; }
+.wait { position: absolute; top: 12px; left: 0; right: 0; max-width: none; text-align: center; pointer-events: none; font-weight: 600; }
 .facts { display: grid; gap: 22px; }
 .facts dt { color: var(--soft); font-size: 16px; }
 .facts dd { font-size: 38px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
@@ -345,6 +355,9 @@ td { color: var(--soft); }
   .steps, .steps.three { grid-template-columns: minmax(0, 1fr); }
   .robots a { padding: 24px; }
   .logos, .helpers { grid-template-columns: minmax(0, 1fr); }
+  #robot-model canvas { aspect-ratio: 1; }
+  .pick.small { flex-wrap: nowrap; gap: 0; }
+  .pick.small button { padding: 0 9px; min-width: 40px; }
   .pins button { width: 28px; height: 28px; margin: -14px 0 0 -14px; font-size: 14px; }
   .rise i { width: 150px; right: var(--edge); }
   .rise > div { padding-bottom: 170px; }

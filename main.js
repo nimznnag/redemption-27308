@@ -54,6 +54,51 @@
     setTimeout(() => { copied.textContent = ''; }, 3000);
   });
 
+  // The robot as a picture or as a 3D model. The 3D files load only when asked for.
+  const picture = document.getElementById('robot-picture');
+  const model = document.getElementById('robot-model');
+  const wait = model.querySelector('.wait');
+  const buttons = { false: document.getElementById('as-picture'), true: document.getElementById('as-model') };
+  const load = src => new Promise((done, fail) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = done; s.onerror = fail;
+    document.head.append(s);
+  });
+  let robot3D = null, starting = false;
+  const start3D = async () => {
+    if (starting) return;
+    starting = true;
+    wait.textContent = 'Loading the 3D model...';
+    try {
+      if (!window.showRobot3D) await Promise.all([load('robot-3d/viewer.js'), load('robot-3d/model.js')]);
+      robot3D = await window.showRobot3D(model.querySelector('canvas'), window.ROBOT_3D);
+      wait.textContent = 'Drag to turn the robot';
+      model.addEventListener('pointerdown', () => { wait.textContent = ''; }, { once: true });
+    } catch {
+      robot3D = null;
+      wait.textContent = 'The 3D model could not start here. Try another browser, or use the picture.';
+    }
+    starting = false;
+  };
+  const show3D = on => {
+    picture.hidden = on;
+    model.hidden = !on;
+    for (const k in buttons) buttons[k].setAttribute('aria-pressed', String(on) === k);
+    if (on && !robot3D) start3D();
+  };
+  buttons.false.addEventListener('click', () => show3D(false));
+  buttons.true.addEventListener('click', () => show3D(true));
+  model.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b && robot3D) b.dataset.view ? robot3D.view(b.dataset.view) : robot3D.zoom(+b.dataset.zoom);
+  });
+  model.querySelector('canvas').addEventListener('keydown', e => {
+    const turn = { ArrowLeft: [-.3, 0], ArrowRight: [.3, 0], ArrowUp: [0, -.2], ArrowDown: [0, .2] }[e.key];
+    if (!robot3D || !(turn || '+=-'.includes(e.key))) return;
+    e.preventDefault();
+    turn ? robot3D.turn(...turn) : robot3D.zoom(e.key === '-' ? 1.25 : .8);
+  });
+
   // Side plate slider
   const range = document.getElementById('plate');
   const slide = document.querySelector('.slide');
