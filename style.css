@@ -198,9 +198,15 @@ td { color: var(--soft); }
 .facts > div { display: flex; flex-direction: column-reverse; }
 
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; counter-reset: s; }
+.steps.three { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 8px; }
 .steps li { counter-increment: s; }
 .steps h3::before { content: counter(s) "  "; color: var(--link); }
 .steps p { margin-top: 8px; }
+
+/* What the words in the game mean */
+.words { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 24px; }
+.words dt { font-weight: 700; color: var(--link); }
+.band > .words + .steps { margin-top: 44px; }
 
 /* Versions are joined like the beads in the logo; the last one is the blue dot */
 .chain { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
@@ -255,7 +261,11 @@ td { color: var(--soft); }
 /* ---------- Contact ---------- */
 .ways > div { padding: 20px 0; border-top: 1px solid var(--line); }
 .ways dt { color: var(--soft); }
-.ways dd { font-size: 22px; font-weight: 700; }
+.ways dd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 22px; font-weight: 700; }
+
+.copy { min-height: 36px; padding: 0 16px; border: 0; border-radius: 18px; background: var(--card); color: var(--text); font: 600 15px/1 "Ubuntu Sans", sans-serif; cursor: pointer; }
+.copy:hover { background: var(--line); }
+#copied { font-size: 16px; font-weight: 400; }
 
 /* ---------- Sunrise footer ---------- */
 .rise {
@@ -332,7 +342,7 @@ td { color: var(--soft); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { --h: calc(var(--w) * .186 + 124px); }
   .sun i { width: 92px; }
-  .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps, .steps.three { grid-template-columns: minmax(0, 1fr); }
   .robots a { padding: 24px; }
   .logos, .helpers { grid-template-columns: minmax(0, 1fr); }
   .pins button { width: 28px; height: 28px; margin: -14px 0 0 -14px; font-size: 14px; }

@@ -46,6 +46,14 @@
   });
   addEventListener('hashchange', () => show(false));
 
+  // Copy the email address, for people without an email app
+  const copied = document.getElementById('copied');
+  document.getElementById('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('redemption.ftc@gmail.com'); copied.textContent = 'Copied'; }
+    catch { copied.textContent = 'Press and hold the address to copy it'; }
+    setTimeout(() => { copied.textContent = ''; }, 3000);
+  });
+
   // Side plate slider
   const range = document.getElementById('plate');
   const slide = document.querySelector('.slide');
