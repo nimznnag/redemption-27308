@@ -165,5 +165,21 @@
     sunrise.observe(rise);
   }
 
+  // A tab left open keeps running the old version of the site. When someone comes back
+  // to it, look for a newer one and load it. Their place on the page is kept.
+  const opened = Date.parse(document.lastModified);
+  let looked = Date.now();
+  document.addEventListener('visibilitychange', async () => {
+    if (document.hidden || !location.protocol.startsWith('http') || Date.now() - looked < 60000) return;
+    looked = Date.now();
+    try {
+      const date = (await fetch(location.pathname, { method: 'HEAD', cache: 'no-cache' })).headers.get('last-modified');
+      if (!date || Date.parse(date) - opened < 2000 || sessionStorage.getItem('updated') === date) return;
+      sessionStorage.setItem('updated', date);     // never more than once for each version
+      remember();
+      location.reload();
+    } catch {}                                     // offline: stay on this version
+  });
+
   show(true);
 }
